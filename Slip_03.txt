@@ -1,0 +1,83 @@
+SLIP 03
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+================================================================================
+
+File Name:
+App.jsx
+
+Required Setup:
+No extra npm packages required.
+
+Program:
+import React, { useState } from "react";
+
+function Toggle() {
+  const [status, setStatus] = useState(false);
+
+  const handleClick = () => {
+    setStatus(!status);
+  };
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>Toggle Button</h2>
+      <h3>Status: {status ? "ON" : "OFF"}</h3>
+      <button onClick={handleClick}>
+        {status ? "Turn OFF" : "Turn ON"}
+      </button>
+    </div>
+  );
+}
+
+export default Toggle;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+=============================================================================
+
+Required Libraries:
+pip install numpy pandas scikit-learn
+
+Program:
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+# Load dataset (ensure house_data.csv is in the same folder)
+data = pd.read_csv("house_data.csv")
+
+# Define independent features (X) and target variable (y)
+X = data[["Area", "Bedrooms", "Age"]]
+y = data["Price"]
+
+# Split into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Multiple Linear Regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict on test set and evaluate R2 score
+y_pred = model.predict(X_test)
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Predict house price for a new house: Area=1500, Bedrooms=3, Age=5
+new_house = pd.DataFrame([[1500, 3, 5]], columns=["Area", "Bedrooms", "Age"])
+price = model.predict(new_house)
+print("Predicted House Price:", price[0])
+
+How to Run:
+1. Ensure house_data.csv is placed in the same directory as your script.
+2. Save the code as slip03_q2.py
+3. Install libraries: pip install numpy pandas scikit-learn
+4. Run the script: python slip03_q2.py
